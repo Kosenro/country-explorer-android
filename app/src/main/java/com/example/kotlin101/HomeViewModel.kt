@@ -54,7 +54,7 @@ class   HomeViewModel: ViewModel() {
             val gson = Gson()
 
             val (request, response, result) = "https://api.unsplash.com/search/photos?page=1&query=${CountryName.replace("/[^a-zA-Z0-9\\s]/g","+").replace("/\\s/g", "")}"
-                .httpGet().authentication().bearer("HiuniGI3SOADKRUBclG8Aq-IAmjhBd1EXu75AGZPcjk")
+                .httpGet().authentication().bearer(BuildConfig.UNSPLASH_TOKEN)
                 .responseString()
 
             val data = when (result) {

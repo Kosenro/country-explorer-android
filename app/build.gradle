@@ -3,6 +3,13 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Les secrets viennent de local.properties, qui n'est pas suivi par git.
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+
 android {
     namespace 'com.example.kotlin101'
     compileSdk 33
@@ -15,6 +22,9 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Jeton Unsplash : ajouter « UNSPLASH_TOKEN=… » dans local.properties.
+        buildConfigField "String", "UNSPLASH_TOKEN", "\"${localProperties.getProperty('UNSPLASH_TOKEN', '')}\""
     }
 
     buildTypes {
